@@ -1,0 +1,53 @@
+package com.pm.login_register.Service;
+
+
+import com.pm.login_register.Repository.UserProfileRepository;
+import com.pm.login_register.Repository.UserRepository;
+import com.pm.login_register.dto.RegisterRequest;
+import com.pm.login_register.entity.User;
+import com.pm.login_register.entity.UserProfile;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class RegisterService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final UserProfileRepository userProfileRepository;
+    public RegisterService(UserRepository userRepository, PasswordEncoder passwordEncoder,UserProfileRepository userProfileRepository){
+        this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
+        this.userProfileRepository =userProfileRepository;
+    }
+
+    public void register(RegisterRequest request){
+
+        if(userRepository.existsByUsername(request.getUsername())){
+            throw new RuntimeException("Username not exist!!!");
+        }
+
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setRole("USER");
+
+        UserProfile userProfile = new UserProfile();
+        userProfile.setUser(user);
+        userProfile.setEmail(request.getEmail());
+        userProfile.setImage(request.getImage());
+        userProfile.setFullname(request.getFullname());
+
+        user.setProfile(userProfile);
+
+        userRepository.save(user);
+
+    }
+
+    public UserProfile getProfile(Long id){
+
+        return userProfileRepository.findByUserId(id).orElseThrow(() -> new RuntimeException("Khong tim thay profile"));
+
+    }
+
+}
