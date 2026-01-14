@@ -28,6 +28,13 @@ public class UserProfile {
     public UserProfile() {
     }
 
+    public UserProfile(Long id, String fullname, String image, String email) {
+        this.userId = id;
+        this.image = image;
+        this.fullname = fullname;
+        this.email = email;
+    }
+
     public User getUser() {
         return user;
     }
@@ -58,5 +65,13 @@ public class UserProfile {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

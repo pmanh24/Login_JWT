@@ -6,6 +6,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -14,8 +15,9 @@ import java.util.Date;
 
 @Service
 public class JwtService {
-
-    private final String SECRET_KEY = "s9kY0cQk8z4B9mKZqFZpXK7mP8sR1ZC0zQe0cZs0GkM=\n";
+    @Value("${jwt.token}")
+    private String SECRET_KEY;
+//    private final String SECRET_KEY = "s9kY0cQk8z4B9mKZqFZpXK7mP8sR1ZC0zQe0cZs0GkM=\n";
 
     private Key getSignKey(){
         return Keys.hmacShaKeyFor((SECRET_KEY.getBytes(StandardCharsets.UTF_8)));

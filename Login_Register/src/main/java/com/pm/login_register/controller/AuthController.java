@@ -10,6 +10,7 @@ import com.pm.login_register.security.CustomUserDetailService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,10 +48,18 @@ public class AuthController {
         return jwtService.generateToken(user);
     }
 
-    @GetMapping("/user/{id}/profile")
-    @PreAuthorize("hasRole('USER') and #id == principal.id")
-    public UserProfile getProfile(@PathVariable Long id) {
-        return registerService.getProfile(id);
+//    @GetMapping("/user/{id}/profile")
+//    @PreAuthorize("hasRole('USER') and #id == principal.id")
+//    public UserProfile getProfile(@PathVariable Long id) {
+//        return registerService.getProfile(id);
+//    }
+
+    @GetMapping("/user/profile")
+    @PreAuthorize("hasRole('USER')")
+    public UserProfile getProfile(Authentication auth){
+        System.out.println(auth);
+        CustomUserDetail userDetail = (CustomUserDetail) auth.getPrincipal();
+        return registerService.getProfile(userDetail.getId());
     }
 
     @GetMapping("/hellome")

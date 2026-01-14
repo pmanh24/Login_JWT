@@ -13,3 +13,5 @@ spring:
       hibernate:
         format_sql: true
     database-platform: org.hibernate.dialect.MySQLDialect
+jwt :
+  token : "s9kY0cQk8z4B9mKZqFZpXK7mP8sR1ZC0zQe0cZs0GkM=\n"

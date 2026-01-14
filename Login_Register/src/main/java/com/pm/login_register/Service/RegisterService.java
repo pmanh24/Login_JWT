@@ -45,8 +45,16 @@ public class RegisterService {
     }
 
     public UserProfile getProfile(Long id){
-
-        return userProfileRepository.findByUserId(id).orElseThrow(() -> new RuntimeException("Khong tim thay profile"));
+        UserProfile profile = userProfileRepository.findByUserId(id)
+                .orElseThrow(() -> new RuntimeException("Profile not found"));
+        UserProfile u = new UserProfile(
+                profile.getUser().getId(),
+                profile.getFullname(),
+                profile.getImage(),
+                profile.getEmail()
+        );
+        System.out.println(u);
+        return u;
 
     }
 
