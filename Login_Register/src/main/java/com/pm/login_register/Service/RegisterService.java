@@ -3,6 +3,7 @@ package com.pm.login_register.Service;
 
 import com.pm.login_register.Repository.UserProfileRepository;
 import com.pm.login_register.Repository.UserRepository;
+import com.pm.login_register.dto.ProfileRequest;
 import com.pm.login_register.dto.RegisterRequest;
 import com.pm.login_register.entity.User;
 import com.pm.login_register.entity.UserProfile;
@@ -47,15 +48,26 @@ public class RegisterService {
     public UserProfile getProfile(Long id){
         UserProfile profile = userProfileRepository.findByUserId(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
+
         UserProfile u = new UserProfile(
                 profile.getUser().getId(),
                 profile.getFullname(),
                 profile.getImage(),
                 profile.getEmail()
         );
-        System.out.println(u);
         return u;
+    }
 
+    public UserProfile updateProfile(Long id , ProfileRequest request){
+        UserProfile profile = userProfileRepository.findByUserId(id).orElseThrow(() -> new RuntimeException("Not found"));
+        System.out.println(id + ":" + request.getEmail());
+        profile.setFullname(request.getFullname());
+        profile.setImage(request.getImage());
+        profile.setEmail(request.getEmail());
+
+        userProfileRepository.save(profile);
+
+        return profile;
     }
 
 }

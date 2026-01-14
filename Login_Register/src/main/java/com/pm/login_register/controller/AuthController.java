@@ -3,6 +3,7 @@ package com.pm.login_register.controller;
 
 import com.pm.login_register.Service.RegisterService;
 import com.pm.login_register.dto.LoginRequest;
+import com.pm.login_register.dto.ProfileRequest;
 import com.pm.login_register.entity.UserProfile;
 import com.pm.login_register.jwt.JwtService;
 import com.pm.login_register.security.CustomUserDetail;
@@ -36,8 +37,6 @@ public class AuthController {
     @PostMapping("/login")
     public String login(@RequestBody LoginRequest request) {
 
-        System.out.println(request.getUsername() + request.getPassword());
-
         //kieemr tra cho tao xem dung data chua
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
@@ -57,8 +56,8 @@ public class AuthController {
     @GetMapping("/user/profile")
     @PreAuthorize("hasRole('USER')")
     public UserProfile getProfile(Authentication auth){
-        System.out.println(auth);
         CustomUserDetail userDetail = (CustomUserDetail) auth.getPrincipal();
+        System.out.println(userDetail);
         return registerService.getProfile(userDetail.getId());
     }
 
@@ -68,5 +67,16 @@ public class AuthController {
         return SecurityContextHolder.getContext().getAuthentication();
     }
 
+
+    @PutMapping("/user/profile/update")
+    @PreAuthorize("hasRole('USER')")
+    public UserProfile updateProfile(Authentication auth,@RequestBody ProfileRequest request){
+
+        CustomUserDetail userDetail = (CustomUserDetail) auth.getPrincipal();
+        Long id = userDetail.getId();
+
+        return registerService.updateProfile(id,request);
+
+    }
 
 }

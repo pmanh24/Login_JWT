@@ -214,15 +214,12 @@ const LoginForm = () => {
             </div>
             <h3>Login success</h3>
             <p>Hello : {username}</p>
-            <button
-              className="neu-button login-btn"
-            >
-              <Link to={"/profile"}>
-                {" "}
-                <button className="neu-button login-btn"></button>{" "}
-              </Link>
-              Logout
-            </button>
+
+            <Link to={"/profile"}>
+              {" "}
+              <button className="neu-button login-btn"></button>{" "}
+            </Link>
+            <button className="neu-button login-btn">Logout</button>
           </div>
         )}
       </div>
